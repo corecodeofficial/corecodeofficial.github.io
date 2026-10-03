@@ -381,6 +381,11 @@
         <textarea id="issue" name="message" rows="4" required placeholder="Describe your device issue (e.g., laptop runs hot, console won't read discs, no power, etc.)" class="w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-corp-blue focus:ring-1 focus:ring-corp-blue text-sm"></textarea>
     </div>
 
+    <div>
+        <label for="coupon" class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-2">Coupon Code <span class="text-slate-400 font-medium normal-case tracking-normal">(optional, ignored if invalid)</span></label>
+        <input type="text" id="coupon" name="coupon_code" placeholder="Enter coupon code" autocomplete="off" class="w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-corp-blue focus:ring-1 focus:ring-corp-blue text-sm uppercase placeholder:normal-case">
+    </div>
+
     <p id="form-error" class="hidden text-sm text-red-600 font-semibold"></p>
 
     <button type="submit" id="submit-btn" class="w-full bg-corp-blue hover:bg-corp-hover text-white font-bold py-4 rounded-lg shadow-md transition-all duration-200 uppercase tracking-wider text-sm disabled:opacity-60 disabled:cursor-not-allowed">
