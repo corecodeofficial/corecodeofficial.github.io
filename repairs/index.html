@@ -325,63 +325,69 @@
                     </div>
 
                     <!-- FORM -->
-                    <form id="repair-form" class="space-y-6">
-                        <div class="grid sm:grid-cols-2 gap-6">
-                            <div>
-                                <label for="name" class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-2">Full Name *</label>
-                                <input type="text" id="name" required placeholder="John Doe" class="w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-corp-blue focus:ring-1 focus:ring-corp-blue text-sm">
-                            </div>
+    <form id="repair-form" class="space-y-6">
+    <!-- Web3Forms config -->
+    <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+    <input type="hidden" name="subject" value="New Repair Quote Request - CoreCode Repairs">
+    <input type="hidden" name="from_name" value="CoreCode Repairs Website">
+    <!-- Honeypot spam protection (must stay hidden) -->
+    <input type="checkbox" name="botcheck" class="hidden" style="display:none;" tabindex="-1" autocomplete="off">
 
-                            <div>
-                                <label for="email" class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-2">Email Address *</label>
-                                <input type="email" id="email" required placeholder="john@example.com" class="w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-corp-blue focus:ring-1 focus:ring-corp-blue text-sm">
-                            </div>
-                        </div>
+    <div class="grid sm:grid-cols-2 gap-6">
+        <div>
+            <label for="name" class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-2">Full Name *</label>
+            <input type="text" id="name" name="name" required placeholder="John Doe" class="w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-corp-blue focus:ring-1 focus:ring-corp-blue text-sm">
+        </div>
+        <div>
+            <label for="email" class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-2">Email Address *</label>
+            <input type="email" id="email" name="email" required placeholder="john@example.com" class="w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-corp-blue focus:ring-1 focus:ring-corp-blue text-sm">
+        </div>
+    </div>
 
-                        <div class="grid sm:grid-cols-2 gap-6">
-                            <div>
-                                <label for="phone" class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-2">Phone Number *</label>
-                                <input type="tel" id="phone" required placeholder="(709) 000-0000" class="w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-corp-blue focus:ring-1 focus:ring-corp-blue text-sm">
-                            </div>
+    <div class="grid sm:grid-cols-2 gap-6">
+        <div>
+            <label for="phone" class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-2">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required placeholder="(709) 000-0000" class="w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-corp-blue focus:ring-1 focus:ring-corp-blue text-sm">
+        </div>
+        <div>
+            <label for="device" class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-2">Device Type *</label>
+            <select id="device" name="device_type" required class="w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-slate-800 focus:outline-none focus:border-corp-blue focus:ring-1 focus:ring-corp-blue text-sm">
+                <option value="" disabled selected>Select device...</option>
+                <option value="Laptop">Laptop / PC</option>
+                <option value="Desktop PC">Desktop Build</option>
+                <option value="Gaming Console">Gaming Console</option>
+                <option value="Peripheral / Board">Peripheral / Board Component</option>
+                <option value="Other">Other Electronics</option>
+            </select>
+        </div>
+    </div>
 
-                            <div>
-                                <label for="device" class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-2">Device Type *</label>
-                                <select id="device" required class="w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-slate-800 focus:outline-none focus:border-corp-blue focus:ring-1 focus:ring-corp-blue text-sm">
-                                    <option value="" disabled selected>Select device...</option>
-                                    <option value="Laptop">Laptop / PC</option>
-                                    <option value="Desktop PC">Desktop Build</option>
-                                    <option value="Gaming Console">Gaming Console</option>
-                                    <option value="Peripheral / Board">Peripheral / Board Component</option>
-                                    <option value="Other">Other Electronics</option>
-                                </select>
-                            </div>
-                        </div>
+    <div>
+        <label class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-2">Preferred Contact Method</label>
+        <div class="flex space-x-6">
+            <label class="flex items-center space-x-2 cursor-pointer text-sm text-slate-700">
+                <input type="radio" name="preferred_contact" value="Email" checked class="text-corp-blue focus:ring-corp-blue">
+                <span>Email</span>
+            </label>
+            <label class="flex items-center space-x-2 cursor-pointer text-sm text-slate-700">
+                <input type="radio" name="preferred_contact" value="Phone" class="text-corp-blue focus:ring-corp-blue">
+                <span>Phone Call / SMS</span>
+            </label>
+        </div>
+    </div>
 
-                        <div>
-                            <label class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-2">Preferred Contact Method</label>
-                            <div class="flex space-x-6">
-                                <label class="flex items-center space-x-2 cursor-pointer text-sm text-slate-700">
-                                    <input type="radio" name="contact-method" value="Email" checked class="text-corp-blue focus:ring-corp-blue">
-                                    <span>Email</span>
-                                </label>
-                                <label class="flex items-center space-x-2 cursor-pointer text-sm text-slate-700">
-                                    <input type="radio" name="contact-method" value="Phone" class="text-corp-blue focus:ring-corp-blue">
-                                    <span>Phone Call / SMS</span>
-                                </label>
-                            </div>
-                        </div>
+    <div>
+        <label for="issue" class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-2">Describe the Issue *</label>
+        <textarea id="issue" name="message" rows="4" required placeholder="Describe your device issue (e.g., laptop runs hot, console won't read discs, no power, etc.)" class="w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-corp-blue focus:ring-1 focus:ring-corp-blue text-sm"></textarea>
+    </div>
 
-                        <div>
-                            <label for="issue" class="block text-xs font-bold text-navy-900 uppercase tracking-wider mb-2">Describe the Issue *</label>
-                            <textarea id="issue" rows="4" required placeholder="Describe your device issue (e.g., laptop runs hot, console won't read discs, no power, etc.)" class="w-full bg-white border border-slate-300 rounded-lg px-4 py-3 text-slate-800 placeholder-slate-400 focus:outline-none focus:border-corp-blue focus:ring-1 focus:ring-corp-blue text-sm"></textarea>
-                        </div>
+    <p id="form-error" class="hidden text-sm text-red-600 font-semibold"></p>
 
-                        <button type="submit" class="w-full bg-corp-blue hover:bg-corp-hover text-white font-bold py-4 rounded-lg shadow-md transition-all duration-200 uppercase tracking-wider text-sm">
-                            Submit Request
-                        </button>
-                    </form>
-
-                </div>
+    <button type="submit" id="submit-btn" class="w-full bg-corp-blue hover:bg-corp-hover text-white font-bold py-4 rounded-lg shadow-md transition-all duration-200 uppercase tracking-wider text-sm disabled:opacity-60 disabled:cursor-not-allowed">
+        Submit Request
+    </button>
+</form>
+    </div>
 
             </div>
         </section>
@@ -489,11 +495,40 @@
         const modalOverlay = document.getElementById('modal-overlay');
         const closeModalBtn = document.getElementById('close-modal-btn');
 
-        repairForm.addEventListener('submit', (e) => {
-            e.preventDefault();
+const submitBtn = document.getElementById('submit-btn');
+const formError = document.getElementById('form-error');
+
+repairForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    formError.classList.add('hidden');
+
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+
+    try {
+        const formData = new FormData(repairForm);
+        const response = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: formData
+        });
+        const result = await response.json();
+
+        if (response.ok && result.success) {
             modalOverlay.classList.remove('hidden');
             repairForm.reset();
-        });
+        } else {
+            throw new Error(result.message || 'Submission failed');
+        }
+    } catch (err) {
+        formError.textContent = 'Something went wrong sending your request. Please try again or call (709)-640-2849.';
+        formError.classList.remove('hidden');
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+    }
+});
 
         closeModalBtn.addEventListener('click', () => {
             modalOverlay.classList.add('hidden');
